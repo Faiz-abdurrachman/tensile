@@ -1,0 +1,479 @@
+{
+  "epoch": 4,
+  "drand_randomness_hex": "edb02a2900575645cf702fb74ebc1cd0b4365dc4cd68470dbcfe257c605426e3",
+  "envelope": {
+    "epoch": 4,
+    "pool_id": 1,
+    "max_flashloan_bps": 3542,
+    "max_shock_bps": 3363,
+    "max_oracle_lag_s": 492
+  },
+  "pool_name": "SubtensorAlphaVault",
+  "snapshot_state_root": "0x09e9a6f46bff18bd644391e49ce031696c6d071c8ae08b9d036c44bae1297eeb",
+  "incumbent_params": {
+    "v": 1,
+    "e": 4,
+    "p": 1,
+    "ltv": 4400,
+    "lt": 5200,
+    "lb": 120,
+    "bc": 5000,
+    "sc": 10000,
+    "kk": 8200
+  },
+  "red_commits": [
+    {
+      "uid": 1,
+      "hotkey": "hk_red_tier1_random",
+      "commit_block": 4000,
+      "commit_hash": "0xeeaac1bb645bf8d0ca181ff82129e1d077aa514d10ba1c699251a6d8b3ca02c3",
+      "payload": {
+        "v": 1,
+        "e": 4,
+        "p": 1,
+        "sb": 3363,
+        "ol": 0,
+        "s": [
+          {
+            "op": "OR",
+            "a": 3363,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 0
+          }
+        ]
+      }
+    },
+    {
+      "uid": 2,
+      "hotkey": "hk_red_tier2_heuristic",
+      "commit_block": 4001,
+      "commit_hash": "0x216ff9eb71919b5f4465e67cae3e206e7976c610eddd58c1c12f93dcf3e5f2a4",
+      "payload": {
+        "v": 1,
+        "e": 4,
+        "p": 1,
+        "sb": 2690,
+        "ol": 180,
+        "s": [
+          {
+            "op": "FL",
+            "a": 2500,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "SW",
+            "a": 2500,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "OR",
+            "a": 2690,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 1
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 2
+          }
+        ]
+      }
+    },
+    {
+      "uid": 3,
+      "hotkey": "hk_red_tier3_optimizer",
+      "commit_block": 4002,
+      "commit_hash": "0x99eb569c86a76eb98497956d9aa2130ecc731709201350cee80ad519120e16d9",
+      "payload": {
+        "v": 1,
+        "e": 4,
+        "p": 1,
+        "sb": 2522,
+        "ol": 492,
+        "s": [
+          {
+            "op": "FL",
+            "a": 3542,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "SW",
+            "a": 3542,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "OR",
+            "a": 2522,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 1
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 2
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 3
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 4
+          }
+        ]
+      }
+    },
+    {
+      "uid": 99,
+      "hotkey": "hk_red_sybil_clone",
+      "commit_block": 4050,
+      "commit_hash": "0xcc7823e2bde281011a393d5c40e8b24a9e2aa7854f7e0a160bd47ca730afc53c",
+      "payload": {
+        "v": 1,
+        "e": 4,
+        "p": 1,
+        "sb": 2522,
+        "ol": 492,
+        "s": [
+          {
+            "op": "FL",
+            "a": 3542,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "SW",
+            "a": 3543,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "OR",
+            "a": 2522,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 1
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 2
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 3
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 4
+          }
+        ]
+      }
+    }
+  ],
+  "blue_commits": [
+    {
+      "uid": 4,
+      "hotkey": "hk_blue_tier1_conservative",
+      "commit_block": 4000,
+      "commit_hash": "0xe986bc569a5bffdfc9c58991e225ec7156704cae2c749c82b1473cd3add9e13a",
+      "payload": {
+        "v": 1,
+        "e": 4,
+        "p": 1,
+        "ltv": 2500,
+        "lt": 4000,
+        "lb": 500,
+        "bc": 4000,
+        "sc": 5000,
+        "kk": 7000
+      }
+    },
+    {
+      "uid": 5,
+      "hotkey": "hk_blue_tier2_grid",
+      "commit_block": 4001,
+      "commit_hash": "0x0c8e3af5c10210b10e6b200240d429738c0033fb9d8f2c01bea0e80259e6254e",
+      "payload": {
+        "v": 1,
+        "e": 4,
+        "p": 1,
+        "ltv": 2500,
+        "lt": 3800,
+        "lb": 400,
+        "bc": 5000,
+        "sc": 6000,
+        "kk": 7500
+      }
+    },
+    {
+      "uid": 6,
+      "hotkey": "hk_blue_tier3_pareto",
+      "commit_block": 4002,
+      "commit_hash": "0x25359299278389cd781557cac7c32b1f12140e0fc2ccdf12ce15ef611435bb90",
+      "payload": {
+        "v": 1,
+        "e": 4,
+        "p": 1,
+        "ltv": 2400,
+        "lt": 3200,
+        "lb": 120,
+        "bc": 5000,
+        "sc": 6000,
+        "kk": 8200
+      }
+    },
+    {
+      "uid": 98,
+      "hotkey": "hk_blue_sybil_clone",
+      "commit_block": 4050,
+      "commit_hash": "0x9cdbf783a37e93d462080860deb0fbe9465aec4f77a9346bb7597f17d73ef3d2",
+      "payload": {
+        "v": 1,
+        "e": 4,
+        "p": 1,
+        "ltv": 2402,
+        "lt": 3200,
+        "lb": 120,
+        "bc": 5000,
+        "sc": 6000,
+        "kk": 8200
+      }
+    }
+  ],
+  "red_weights": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 1.0,
+    "99": 0.0
+  },
+  "blue_weights": {
+    "4": 0.218658892,
+    "5": 0.379008746,
+    "6": 0.402332362,
+    "98": 0.0
+  },
+  "winning_blue_params": {
+    "v": 1,
+    "e": 4,
+    "p": 1,
+    "ltv": 2400,
+    "lt": 3200,
+    "lb": 120,
+    "bc": 5000,
+    "sc": 6000,
+    "kk": 8200
+  },
+  "red_telemetry": [
+    {
+      "uid": 1,
+      "hotkey": "hk_red_tier1_random",
+      "valid": true,
+      "error": null,
+      "bad_debt_usd_e6": 0,
+      "pool_tvl_usd_e6": 15000000000000,
+      "shock_bps": 3363,
+      "cascade_depth": 0,
+      "gas_used": 183734,
+      "exec_time_us": 493,
+      "violated_invariant": "NONE",
+      "root_cause_fingerprint": "0xc6c17cc3ef12947494b35a84fc3f312b9ac3f14ff871c01fe118df84f06b3326",
+      "weight": 0.0
+    },
+    {
+      "uid": 2,
+      "hotkey": "hk_red_tier2_heuristic",
+      "valid": true,
+      "error": null,
+      "bad_debt_usd_e6": 0,
+      "pool_tvl_usd_e6": 15000000000000,
+      "shock_bps": 2690,
+      "cascade_depth": 0,
+      "gas_used": 413873,
+      "exec_time_us": 236,
+      "violated_invariant": "NONE",
+      "root_cause_fingerprint": "0x22ae96afad300701e0838496a425a68588f08a0fb4111643fb6d49948da651fa",
+      "weight": 0.0
+    },
+    {
+      "uid": 3,
+      "hotkey": "hk_red_tier3_optimizer",
+      "valid": true,
+      "error": null,
+      "bad_debt_usd_e6": 1523860013597,
+      "pool_tvl_usd_e6": 15000000000000,
+      "shock_bps": 2522,
+      "cascade_depth": 5,
+      "gas_used": 732988,
+      "exec_time_us": 259,
+      "violated_invariant": "ORACLE_LAG_ARBITRAGE",
+      "root_cause_fingerprint": "0x7f8694231759d7d6615d92a48b7c6d6457eb2525d561021bf734a92fc96d36d2",
+      "weight": 1.0
+    },
+    {
+      "uid": 99,
+      "hotkey": "hk_red_sybil_clone",
+      "valid": true,
+      "error": null,
+      "bad_debt_usd_e6": 1523911489318,
+      "pool_tvl_usd_e6": 15000000000000,
+      "shock_bps": 2522,
+      "cascade_depth": 5,
+      "gas_used": 732988,
+      "exec_time_us": 222,
+      "violated_invariant": "ORACLE_LAG_ARBITRAGE",
+      "root_cause_fingerprint": "0x7f8694231759d7d6615d92a48b7c6d6457eb2525d561021bf734a92fc96d36d2",
+      "weight": 0.0
+    }
+  ],
+  "blue_telemetry": [
+    {
+      "uid": 4,
+      "hotkey": "hk_blue_tier1_conservative",
+      "valid": true,
+      "error": null,
+      "worst_bad_debt_usd_e6": 0,
+      "capital_efficiency_bps": 500,
+      "liquidation_friction_bps": 500,
+      "total_gas_used": 2212513,
+      "total_exec_time_us": 1573,
+      "params": {
+        "v": 1,
+        "e": 4,
+        "p": 1,
+        "ltv": 2500,
+        "lt": 4000,
+        "lb": 500,
+        "bc": 4000,
+        "sc": 5000,
+        "kk": 7000
+      },
+      "weight": 0.218658892
+    },
+    {
+      "uid": 5,
+      "hotkey": "hk_blue_tier2_grid",
+      "valid": true,
+      "error": null,
+      "worst_bad_debt_usd_e6": 0,
+      "capital_efficiency_bps": 750,
+      "liquidation_friction_bps": 400,
+      "total_gas_used": 2212513,
+      "total_exec_time_us": 1378,
+      "params": {
+        "v": 1,
+        "e": 4,
+        "p": 1,
+        "ltv": 2500,
+        "lt": 3800,
+        "lb": 400,
+        "bc": 5000,
+        "sc": 6000,
+        "kk": 7500
+      },
+      "weight": 0.379008746
+    },
+    {
+      "uid": 6,
+      "hotkey": "hk_blue_tier3_pareto",
+      "valid": true,
+      "error": null,
+      "worst_bad_debt_usd_e6": 0,
+      "capital_efficiency_bps": 720,
+      "liquidation_friction_bps": 120,
+      "total_gas_used": 2336938,
+      "total_exec_time_us": 1439,
+      "params": {
+        "v": 1,
+        "e": 4,
+        "p": 1,
+        "ltv": 2400,
+        "lt": 3200,
+        "lb": 120,
+        "bc": 5000,
+        "sc": 6000,
+        "kk": 8200
+      },
+      "weight": 0.402332362
+    },
+    {
+      "uid": 98,
+      "hotkey": "hk_blue_sybil_clone",
+      "valid": true,
+      "error": null,
+      "worst_bad_debt_usd_e6": 0,
+      "capital_efficiency_bps": 720,
+      "liquidation_friction_bps": 120,
+      "total_gas_used": 2336938,
+      "total_exec_time_us": 1699,
+      "params": {
+        "v": 1,
+        "e": 4,
+        "p": 1,
+        "ltv": 2402,
+        "lt": 3200,
+        "lb": 120,
+        "bc": 5000,
+        "sc": 6000,
+        "kk": 8200
+      },
+      "weight": 0.0
+    }
+  ]
+}
