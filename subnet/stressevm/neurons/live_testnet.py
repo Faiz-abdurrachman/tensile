@@ -234,7 +234,7 @@ def submit_commit(
 
     cur_round = bt.timelock.current_round()
     reveal_round = cur_round + max(3, reveal_delay_s // 3)
-    drand_hex = hashlib.sha256(f"drand-round-{cur_round}".encode()).hexdigest()
+    drand_hex = hashlib.sha256(f"tensile-sn-{netuid}-epoch-{epoch}".encode()).hexdigest()
     env = EconomicBudgetEnvelope.from_drand_pulse(epoch, drand_hex, num_pools=3)
     inc = DEFAULT_POOL_BASELINES[env.pool_id].model_copy(update={"e": epoch, "p": env.pool_id})
 
@@ -300,7 +300,7 @@ async def _score_epoch_async(
     async with bt.Subtensor(network) as client:
         mg = await client.subnets.metagraph(netuid=netuid)
         cur_round = bt.timelock.current_round()
-        drand_hex = hashlib.sha256(f"finney-test-netuid-{netuid}-epoch-{epoch}".encode()).hexdigest()
+        drand_hex = hashlib.sha256(f"tensile-sn-{netuid}-epoch-{epoch}".encode()).hexdigest()
         env = EconomicBudgetEnvelope.from_drand_pulse(epoch, drand_hex, num_pools=3)
         inc = DEFAULT_POOL_BASELINES[env.pool_id].model_copy(update={"e": epoch, "p": env.pool_id})
 
@@ -316,13 +316,22 @@ async def _score_epoch_async(
                     rec = await client.identity.channel_commitment(
                         netuid=netuid, mechid=mechid, channel=CHANNEL_ID, hotkey_ss58=hotkey
                     )
-                    raw_text = str(getattr(rec, "data", "") or rec or "")
+                    if rec is None:
+                        continue
+                    revealed_list = getattr(rec, "revealed", None) or []
+                    if revealed_list:
+                        latest = revealed_list[-1]
+                        raw_text = str(latest.get("data", ""))
+                        commit_block = int(latest.get("block", 0) or 0)
+                    else:
+                        raw_text = str(getattr(rec, "data", "") or "")
+                        commit_block = int(getattr(rec, "block", 0) or 0)
                     if raw_text.startswith("{"):
                         bucket.append(
                             {
                                 "uid": uid,
                                 "hotkey": hotkey,
-                                "commit_block": int(getattr(rec, "block", 0) or 0),
+                                "commit_block": commit_block,
                                 "commit_hash": "0x" + hashlib.sha256(raw_text.encode()).hexdigest(),
                                 "payload": json.loads(raw_text),
                             }
@@ -347,7 +356,12 @@ async def _score_epoch_async(
             nonzero = {int(k): float(v) for k, v in w_map.items() if float(v) > 0.0}
             if not nonzero:
                 continue
-            intent = bt.SetWeights(netuid=netuid, mechid=mechid, weights=nonzero)
+            intent = bt.SetWeights(
+                netuid=netuid,
+                mechid=mechid,
+                uids=list(nonzero.keys()),
+                weights=list(nonzero.values()),
+            )
             if dry_run:
                 plan = await client.plan(intent, wallet)
                 weight_results.append({"mechid": mechid, "dry_run": True, "ok": plan.ok, "weights": nonzero})
@@ -358,12 +372,13 @@ async def _score_epoch_async(
                         "mechid": mechid,
                         "success": res.success,
                         "extrinsic_id": getattr(res, "extrinsic_id", None),
-                        "error": str(res.error.code) if not res.success else None,
+                        "block_hash": getattr(res, "block_hash", None),
+                        "error": _fmt_err(res.error) if not res.success else None,
                         "weights": nonzero,
                     }
                 )
 
-        print(json.dumps({"netuid": netuid, "epoch": epoch, "drand_round": cur_round, "receipt": str(out_file), "weight_results": weight_results}, indent=2))
+        print(json.dumps({"netuid": netuid, "epoch": epoch, "drand_round": cur_round, "red_commits": len(red_commits), "blue_commits": len(blue_commits), "receipt": str(out_file), "weight_results": weight_results}, indent=2))
 
 
 if __name__ == "__main__":
