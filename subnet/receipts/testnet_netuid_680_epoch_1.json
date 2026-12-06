@@ -1,0 +1,167 @@
+{
+  "epoch": 1,
+  "drand_randomness_hex": "1dca0e68bdb91b8e922709d589d18f9cfb76d66f29fc2b1778bb40d49afebd1e",
+  "envelope": {
+    "epoch": 1,
+    "pool_id": 1,
+    "max_flashloan_bps": 3678,
+    "max_shock_bps": 3495,
+    "max_oracle_lag_s": 222
+  },
+  "pool_name": "SubtensorAlphaVault",
+  "snapshot_state_root": "0x09e9a6f46bff18bd644391e49ce031696c6d071c8ae08b9d036c44bae1297eeb",
+  "incumbent_params": {
+    "v": 1,
+    "e": 1,
+    "p": 1,
+    "ltv": 7800,
+    "lt": 8400,
+    "lb": 1000,
+    "bc": 9000,
+    "sc": 9000,
+    "kk": 8000
+  },
+  "red_commits": [
+    {
+      "uid": 1,
+      "hotkey": "5EgrknsbZL5AXwFDrG49MQf6uxgEuGhNs3huMAc9LcQeekFG",
+      "commit_block": 8603943,
+      "commit_hash": "0xfba867438c0568a2822b0ebed79525ed9b0525ff930b03046c4dd01960a0ff43",
+      "payload": {
+        "v": 1,
+        "e": 1,
+        "p": 1,
+        "sb": 500,
+        "ol": 222,
+        "s": [
+          {
+            "op": "FL",
+            "a": 3678,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "SW",
+            "a": 3678,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "OR",
+            "a": 500,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 0
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 1
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 2
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 3
+          },
+          {
+            "op": "LQ",
+            "a": 10000,
+            "d": 0,
+            "t": 4
+          }
+        ]
+      }
+    }
+  ],
+  "blue_commits": [
+    {
+      "uid": 2,
+      "hotkey": "5H8gnQd3oSsoQ1wJ6SjbU4pg9PWhCFadfCskTkM4h6e6tBmT",
+      "commit_block": 8603946,
+      "commit_hash": "0x7baf93511ef35271eed917817265e6e154d9c046167ff9919b170323775f17cb",
+      "payload": {
+        "v": 1,
+        "e": 1,
+        "p": 1,
+        "ltv": 2400,
+        "lt": 3200,
+        "lb": 120,
+        "bc": 5000,
+        "sc": 6000,
+        "kk": 8200
+      }
+    }
+  ],
+  "red_weights": {
+    "1": 1.0
+  },
+  "blue_weights": {
+    "2": 1.0
+  },
+  "winning_blue_params": {
+    "v": 1,
+    "e": 1,
+    "p": 1,
+    "ltv": 2400,
+    "lt": 3200,
+    "lb": 120,
+    "bc": 5000,
+    "sc": 6000,
+    "kk": 8200
+  },
+  "red_telemetry": [
+    {
+      "uid": 1,
+      "hotkey": "5EgrknsbZL5AXwFDrG49MQf6uxgEuGhNs3huMAc9LcQeekFG",
+      "valid": true,
+      "error": null,
+      "bad_debt_usd_e6": 6758217736349,
+      "pool_tvl_usd_e6": 15000000000000,
+      "shock_bps": 500,
+      "cascade_depth": 5,
+      "gas_used": 739331,
+      "exec_time_us": 330,
+      "violated_invariant": "AMM_SLIPPAGE_CASCADE",
+      "root_cause_fingerprint": "0x1e87c5700fca7cf51fc3108881a05d7d7bccf1c3bee6d5b4184c5738d163b149",
+      "weight": 1.0
+    }
+  ],
+  "blue_telemetry": [
+    {
+      "uid": 2,
+      "hotkey": "5H8gnQd3oSsoQ1wJ6SjbU4pg9PWhCFadfCskTkM4h6e6tBmT",
+      "valid": true,
+      "error": null,
+      "worst_bad_debt_usd_e6": 0,
+      "capital_efficiency_bps": 720,
+      "liquidation_friction_bps": 120,
+      "total_gas_used": 1851461,
+      "total_exec_time_us": 1708,
+      "params": {
+        "v": 1,
+        "e": 1,
+        "p": 1,
+        "ltv": 2400,
+        "lt": 3200,
+        "lb": 120,
+        "bc": 5000,
+        "sc": 6000,
+        "kk": 8200
+      },
+      "weight": 1.0
+    }
+  ]
+}

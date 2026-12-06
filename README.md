@@ -23,7 +23,8 @@ DeFi protocols lose billions to liquidation cascades, oracle staleness, and thin
 
 | Layer | Suite | Result | Key Metric |
 | :--- | :--- | :--- | :--- |
-| **Live Finney Testnet (`NetUID 680`)** | `register_network` + `start_call` + `mech=2` | **LIVE & STARTED** | On-chain subnet `NetUID 680`, **2 Mechanisms 50/50** (`8603814-0006`), `max_allowed_uids = 128`, CRv4 enabled |
+| **Live Finney Testnet (`NetUID 680`)** | `register_network` + `start_call` + `mech=2` | **LIVE & STARTED** | Identity **`Tensile`** (`8603884-0006`), **2 Mechanisms 50/50** (`8603814-0006`), `max_allowed_uids = 128`, CRv4 enabled |
+| **Live Dual-Mech Scored Epoch (`SN 680`)** | Non-owner miners + Drand + CRv4 `SetWeights` | **LIVE ON-CHAIN** | `UID 1` Red (`8603943-0006`, `$6.76M` in `330µs`) → CRv4 `8603950-0006`; `UID 2` Blue (`8603946-0007`, `$0.00`) → CRv4 `8603953-0006` |
 | **Live Subtensor EVM (`Chain 945`)** | `StressEVMHub.sol` + `submitAuditJob` | **DEPLOYED & BOUND** | `0x8ad196C6b58864abBfdDB972602CfDe78C07d7Bb` (`netuid() == 680`, AuditJob #1 + `IDrand` round `34,594,780`) |
 | **Solidity Contracts** (`contracts/`) | `forge test -vvv` | **7/7 PASS** | `StressEVMHub` (`IGamma`, `IMetagraph`, `IDrand`) + 3 Real DeFi Arenas (`$185M` simulated TVL) |
 | **Rust REVM Engine** (`engine/`) | `cargo test --release` | **3/3 PASS** | Real Cancun EVM bytecode execution in **~0.51 ms** (`507–518 µs`) per run |
