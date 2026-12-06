@@ -1,0 +1,41 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Rust / Cargo
+target/
+*.so
+*.dylib
+*.dll
+
+# Foundry / Solidity
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+
+# Node / Next.js
+node_modules/
+web/.next/
+web/out/
+*.tsbuildinfo
+
+# Secrets, Wallets & Env (NEVER commit!)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+wallets/
+*.session
+*.db
+*.sqlite3
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stressevm.io/schemas/risk_params.schema.json",
+  "title": "StressEVM Blue-Team Risk Parameters (mech 1)",
+  "description": "Compact <=120-byte risk parameter vector theta committed on-chain via Bittensor v11 Drand-timelocked channel commitments.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "e", "p", "ltv", "lt", "lb", "bc", "sc", "kk"],
+  "properties": {
+    "v": {
+      "type": "integer",
+      "const": 1,
+      "description": "Protocol version (1)."
+    },
+    "e": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Target StressEVM epoch index."
+    },
+    "p": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "Target DeFi pool snapshot ID."
+    },
+    "ltv": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 9500,
+      "description": "Max Loan-to-Value in bps (1000 = 10%, 9500 = 95%). Must satisfy ltv < lt."
+    },
+    "lt": {
+      "type": "integer",
+      "minimum": 1500,
+      "maximum": 9800,
+      "description": "Liquidation Threshold in bps (must satisfy lt > ltv)."
+    },
+    "lb": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 2000,
+      "description": "Liquidation Bonus in bps (100 = 1%, 2000 = 20%)."
+    },
+    "bc": {
+      "type": "integer",
+      "minimum": 500,
+      "maximum": 10000,
+      "description": "Borrow Cap as bps of baseline pool debt capacity (500 = 5%, 10000 = 100%)."
+    },
+    "sc": {
+      "type": "integer",
+      "minimum": 500,
+      "maximum": 10000,
+      "description": "Supply Cap as bps of baseline collateral depth."
+    },
+    "kk": {
+      "type": "integer",
+      "minimum": 4000,
+      "maximum": 9500,
+      "description": "Interest Rate Kink utilization threshold in bps."
+    }
+  }
+}

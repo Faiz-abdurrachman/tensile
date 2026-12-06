@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stressevm.io/schemas/eval_result.schema.json",
+  "title": "StressEVM Deterministic Rust REVM Evaluation Result",
+  "description": "Canonical deterministic evaluation output returned by Rust REVM (stressevm_core) to Python Bittensor validators and the 1-command Public Verifier.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "valid",
+    "pool_id",
+    "snapshot_state_root",
+    "bad_debt_usd_e6",
+    "pool_tvl_usd_e6",
+    "shock_bps",
+    "capital_efficiency_bps",
+    "liquidation_friction_bps",
+    "cascade_depth",
+    "gas_used",
+    "exec_time_us",
+    "root_cause_fingerprint"
+  ],
+  "properties": {
+    "valid": {
+      "type": "boolean",
+      "description": "False if action plan/params violate epoch Economic Budget Envelope, safety invariants, or revert illegally."
+    },
+    "error": {
+      "type": ["string", "null"],
+      "description": "Deterministic rejection reason if valid=false."
+    },
+    "pool_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "snapshot_state_root": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{64}$",
+      "description": "SHA-256 / Keccak-256 cryptographic commitment to the pinned EVM pool snapshot."
+    },
+    "bad_debt_usd_e6": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Exact unbacked protocol insolvency in micro-USD (1e6 = $1.00). Integer-only for zero float drift across validators."
+    },
+    "pool_tvl_usd_e6": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Baseline pool TVL in micro-USD."
+    },
+    "shock_bps": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "capital_efficiency_bps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Safe borrowable TVL * healthy utilization metric in basis points (0..10000)."
+    },
+    "liquidation_friction_bps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Penalty metric for excessive liquidation bonus / collateral haircut."
+    },
+    "cascade_depth": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of sequential underwater positions liquidated during the cascade."
+    },
+    "gas_used": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "exec_time_us": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Local Rust REVM execution time in microseconds (informational only; NEVER used in scoring)."
+    },
+    "root_cause_fingerprint": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{64}$",
+      "description": "Canonical SHA-256(pool_id || ordered_touched_contracts || venue_path || cascade_depth || violated_invariant) collapsing +-1 wei Sybil variants."
+    },
+    "violated_invariant": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "BAD_DEBT_INSOLVENCY",
+        "ORACLE_LAG_ARBITRAGE",
+        "AMM_SLIPPAGE_CASCADE",
+        "THIN_LIQUIDITY_SPIRAL"
+      ]
+    }
+  }
+}
