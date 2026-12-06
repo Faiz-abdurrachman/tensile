@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/revm-runner"]
+resolver = "2"
