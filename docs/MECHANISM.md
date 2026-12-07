@@ -57,7 +57,7 @@ Lower exogenous shock required to break the pool yields exponentially stronger r
 **Anti-Sybil Root-Cause Canonicalization**:
 Rust REVM computes a deterministic fingerprint from the executed EVM trace:
 $$
-\text{fp}_i = \text{SHA256}(\texttt{pool\_id} \,\|\, \texttt{unique\_ops} \,\|\, \texttt{cascade\_depth} \,\|\, \texttt{violated\_invariant})
+\text{fp}_i = \text{SHA256}(\texttt{pool\_id} \,\|\, \texttt{unique\_sorted\_ops} \,\|\, \texttt{cascade\_depth} \,\|\, \texttt{violated\_invariant})
 $$
 Within each root-cause equivalence class $\text{fp}$:
 1. Submissions are ordered chronologically by `(commit_block, -E_red, commit_hash)`.
@@ -90,7 +90,7 @@ For each Blue submission $j$:
 
 ## 4. Organic Demand & Alpha-Burn Commercial Loop (`StressEVMHub.sol`)
 
-External DeFi DAOs, lending curators (Morpho/Euler/Aave vaults), and Subtensor dTAO vaults submit continuous risk-audit jobs directly on Subtensor EVM (`Chain ID 945` Testnet / `964` Mainnet):
-- **Primary Rail**: Native `IGamma(0x0814).spendGamma(serviceHotkey, netuid, gammaAmount)` burns subnet Alpha proportional to USD audit spend—creating direct organic deflationary demand for StressEVM Alpha independent of TAO emissions.
-- **Testnet Fallback**: Direct TestTAO escrow (`submitAuditJobWithTao`) when Gamma liquidity is bootstrapping.
-- **On-Chain Consumption**: DeFi risk guardians and governance timelocks read `StressEVMHub.latestVerdictByPool(poolId)` as a verifiable, validator-attested Risk Oracle.
+External DeFi DAOs, lending curators (Morpho/Euler/Aave vaults), and Subtensor dTAO vaults submit continuous risk-audit jobs directly on Subtensor EVM (`Chain ID 945` Testnet / `964` Mainnet) via `submitAuditJob(poolId, snapshotStateRoot, maxShockBps, gammaAmount, useGamma)`:
+- **Primary Rail (`useGamma = true`)**: Native `IGamma(0x0814).spendGamma(serviceHotkey, netuid, gammaAmount)` burns subnet Alpha proportional to USD audit spend—creating direct organic deflationary demand for **Tensile Alpha** independent of TAO emissions.
+- **Testnet Fallback (`useGamma = false`)**: Direct TestTAO escrow (`msg.value >= minTaoFeeWei`) when Gamma liquidity is bootstrapping.
+- **On-Chain Consumption**: Authorized validators publish verified epochs via `publishEpochVerdict(...)` (enforcing live `IMetagraph` `0x0802` permit + `IDrand` `0x0810` round stamping), and DeFi risk guardians read `StressEVMHub.getLatestSafeParams(poolId)` as a verifiable Risk Oracle.

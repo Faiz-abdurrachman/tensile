@@ -9,7 +9,7 @@
 
 ## Why Tensile?
 
-DeFi protocols lose billions to liquidation cascades, oracle staleness, and thin-liquidity AMM spirals—while paying `$250K–$1M+/yr` to centralized risk firms using opaque simulations.
+DeFi protocols lose billions to liquidation cascades, oracle staleness, and thin-liquidity AMM spirals—while paying `$250K–$8M/yr` to centralized risk firms using opaque simulations.
 
 **Tensile** turns continuous DeFi risk hardening into a permissionless, **asymmetric verifiable commodity** on Bittensor:
 - **Red-Team Miners (`mechid = 0`, 50%)** search adversarial attack graphs (`FL`, `SW`, `DP`, `BR`, `OR`, `LQ`, `RP`) minimizing exogenous shock `sb` to expose insolvency on pinned Solidity EVM bytecode.
@@ -24,8 +24,8 @@ DeFi protocols lose billions to liquidation cascades, oracle staleness, and thin
 
 | Layer | Suite | Result | Key Metric |
 | :--- | :--- | :--- | :--- |
-| **Live Finney Testnet (`NetUID 680`)** | `register_network` + `start_call` + `mech=2` | **LIVE & STARTED** | Identity **`Tensile`** (`8603884-0006`), **2 Mechanisms 50/50** (`8603814-0006`), `max_allowed_uids = 128`, CRv4 enabled |
-| **Live Dual-Mech Scored Epoch (`SN 680`)** | Non-owner miners + Drand + CRv4 `SetWeights` | **LIVE ON-CHAIN** | `UID 1` Red (`8603943-0006`, `$6.76M` in `330µs`) → CRv4 `8603950-0006`; `UID 2` Blue (`8603946-0007`, `$0.00`) → CRv4 `8603953-0006` |
+| **Live Finney Testnet (`NetUID 680`)** | `register_network` + `start_call` + `mech=2` | **LIVE & STARTED** | Identity **`Tensile`** (`8605204-0006`), **2 Mechanisms 50/50** (`8603814-0006`), `max_allowed_uids = 128`, CRv4 enabled |
+| **Live Dual-Mech Emissions (`SN 680`)** | Non-owner miners + Drand + CRv4 `SetWeights` | **50/50 DISTRIBUTING** | `UID 1` Red (`8603943-0006`, `$6.76M` in `330µs`) → CRv4 `8603950-0006`; `UID 2` Blue (`8603946-0007`, `$0.00`) → CRv4 `8603953-0006`; **Block `8,605,007` Emission: `UID 1 = 73.8B (50%)`, `UID 2 = 73.8B (50%)`** |
 | **Live Subtensor EVM (`Chain 945`)** | `StressEVMHub.sol` + `submitAuditJob` | **DEPLOYED & BOUND** | `0x8ad196C6b58864abBfdDB972602CfDe78C07d7Bb` (`netuid() == 680`, AuditJob #1 + `IDrand` round `34,594,780`) |
 | **Solidity Contracts** (`contracts/`) | `forge test -vvv` | **7/7 PASS** | `StressEVMHub` (`IGamma`, `IMetagraph`, `IDrand`) + 3 Real DeFi Arenas (`$185M` simulated TVL) |
 | **Rust REVM Engine** (`engine/`) | `cargo test --release` | **3/3 PASS** | Real Cancun EVM bytecode execution in **~0.51 ms** (`507–518 µs`) per run |
@@ -89,8 +89,15 @@ pnpm dev
 # Open http://localhost:3000
 ```
 
-### 5. Verify Live Finney Testnet (`NetUID 680`) & Subtensor EVM (`Chain ID 945`)
+### 5. Verify Live Finney Testnet (`NetUID 680`), Subtensor EVM (`Chain ID 945`) & Live HTTPS Verifier
 ```bash
+# Live HTTPS deterministic verifier
+curl -sS -X POST "https://tensile.faizzz.web.id/api/verify" -H "Content-Type: application/json" -d '{"epoch":1}'
+
+# Local Rust REVM replay of live NetUID 680 Epoch 1 receipt
+uv run --directory subnet stressevm verify receipts/testnet_netuid_680_epoch_1.json
+
+# Live Subtensor EVM (Chain ID 945) state
 RPC=https://test.finney.opentensor.ai
 HUB=0x8ad196C6b58864abBfdDB972602CfDe78C07d7Bb
 cast call $HUB "netuid()(uint16)" --rpc-url $RPC        # -> 680

@@ -23,12 +23,12 @@ We explicitly document every current boundary and engineering trade-off so judge
 ## 4. `MinerBurned` Emission Protection
 
 - On Bittensor Subtensor runtime (`run_coinbase.rs`), directing miner weight to UID `0` or any hotkey owned by the subnet owner's coldkey triggers `MinerBurned`.
-- **Mitigation**: StressEVM's live validator (`live_testnet.py`) explicitly excludes UID `0` from scoring, and deployment tooling isolates test miners under a separate coldkey (`stressevm_miners`) distinct from the subnet owner/validator coldkey (`stressevm_test`).
+- **Mitigation**: Tensile's live validator (`live_testnet.py`) explicitly excludes UID `0` from scoring, and deployment tooling isolates test miners under a separate coldkey (`stressevm_miners`) distinct from the subnet owner/validator coldkey (`stressevm_test`).
 
 ## 5. `GammaPrecompile` Liquidity Bootstrapping
 
 - `StressEVMHub.sol` integrates verbatim `IGamma` (`0x0814`), `IMetagraph` (`0x0802`), and `IDrand` (`0x0810`) interfaces from `RaoFoundation/subtensor`.
-- On freshly created subnets with thin initial Alpha liquidity, `spendGamma` may encounter higher slippage or minimum burn constraints (`0.1 Gamma = 1e8`). `StressEVMHub.sol` therefore provides both `submitAuditJobWithGamma` (production Alpha-burn rail) and `submitAuditJobWithTao` (Testnet escrow fallback).
+- On freshly created subnets with thin initial Alpha liquidity, `spendGamma` may encounter higher slippage or minimum burn constraints (`0.1 Gamma = 1e8`). `StressEVMHub.sol` therefore supports both `submitAuditJob(..., useGamma = true)` (production Alpha-burn rail) and `submitAuditJob(..., useGamma = false)` (Testnet TAO escrow fallback).
 
 ## 6. Subprocess Batch Bridge Overhead
 
