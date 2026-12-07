@@ -3,7 +3,8 @@
 - **Hackathon**: 2026 Bittensor Global Hackathon (Federation × HackQuest)
 - **Selected Track**: **Track 1 — Build a Subnet**
 - **Project Name**: **Tensile** — *Adversarial Co-Evolutionary DeFi Stress-Testing & Parameter Optimization Subnet*
-- **Live Finney Testnet Subnet**: **`NetUID 680`** — **`STARTED`** (**`mechanism_count = 2`** [50% Red / 50% Blue], `max_allowed_uids = 128`, `CommitRevealWeightsEnabled = True`)
+- **Live Web Dashboard**: **[`https://tensile.faizzz.web.id`](https://tensile.faizzz.web.id)** *(anchored on-chain via `SetSubnetIdentity` `8605204-0006`)*
+- **Live Finney Testnet Subnet**: **`NetUID 680`** — **`STARTED`** (**`mechanism_count = 2`** [50% Red / 50% Blue], `max_allowed_uids = 128`, `CommitRevealWeightsEnabled = True`, **live 50/50 Yuma emissions distributing to non-owner `UID 1` & `UID 2`**)
 - **Live Subtensor EVM Hub (`Chain ID 945`)**: Tensile Hub ([`StressEVMHub.sol`](../contracts/src/StressEVMHub.sol)) at **`0x8ad196C6b58864abBfdDB972602CfDe78C07d7Bb`** (`netuid() == 680` bound via Tx `0x12085fc7...48e3`; Live Audit Job #1 + `IDrand` round `34,594,780` via Tx `0x4e028d78...2a1e`)
 - **Full On-Chain Evidence Log**: [docs/TESTNET_EVIDENCE.md](TESTNET_EVIDENCE.md)
 
