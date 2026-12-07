@@ -1,6 +1,7 @@
 # Tensile — Adversarial Co-Evolutionary DeFi Stress-Testing Subnet on Bittensor (`SN 680`)
 
 > **2026 Bittensor Global Hackathon — Track 1: Build a Subnet**
+> **Live Dashboard**: [`https://tensile.faizzz.web.id`](https://tensile.faizzz.web.id) · **Live Finney Testnet**: **`NetUID 680`** · **Live Subtensor EVM (`945`)**: `0x8ad196C6b58864abBfdDB972602CfDe78C07d7Bb`
 >
 > **Tensile** (*tensile strength × Bittensor*) is a deterministic Rust REVM bytecode stress-testing & Pareto-optimal DeFi risk parameter optimization subnet, live on **Bittensor Finney Testnet (`NetUID 680`)** with dual mechanisms (`mechid=0` Red-Team 50% / `mechid=1` Blue-Team 50%), Drand-timelocked on-chain channel commitments, and Subtensor EVM (`IGamma`, `IMetagraph`, `IDrand`).
 
